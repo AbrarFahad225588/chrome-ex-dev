@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Fill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <div class="popup">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo-dot"></span>
+        <span class="logo-text">AutoFill</span>
+      </div>
+      <span class="version-badge">v1.0</span>
+    </header>
+
+    <!-- User Selector -->
+    <div class="user-selector">
+      <label class="selector-label">User ID</label>
+      <div class="selector-row">
+        <div class="id-controls">
+          <button class="id-btn" id="decBtn">−</button>
+          <span class="id-value" id="userId">1</span>
+          <button class="id-btn" id="incBtn">+</button>
+        </div>
+        <button class="fetch-btn" id="fetchBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.1"/></svg>
+          Fetch
+        </button>
+      </div>
+      <p class="api-url" id="apiUrl">https://jsonplaceholder.typicode.com/users/1</p>
+    </div>
+
+    <!-- Status -->
+    <div class="status-bar" id="statusBar">
+      <span class="status-idle">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Click Fetch to load user data
+      </span>
+    </div>
+
+    <!-- User Card (hidden until fetched) -->
+    <div class="user-card hidden" id="userCard">
+      <div class="user-avatar" id="userAvatar">LG</div>
+      <div class="user-info">
+        <p class="user-name" id="userName">Leanne Graham</p>
+        <p class="user-email" id="userEmail">sincere@april.biz</p>
+      </div>
+      <span class="user-company" id="userCompany">Romaguera-Crona</span>
+    </div>
+
+    <!-- Field Preview (hidden until fetched) -->
+    <div class="preview hidden" id="preview">
+      <p class="preview-label">Fields to fill</p>
+      <div class="preview-grid" id="previewGrid"></div>
+    </div>
+
+    <!-- Fill Button -->
+    <button class="fill-btn hidden" id="fillBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+      Fill Form on Active Tab
+    </button>
+
+    <!-- Fill Result -->
+    <div class="fill-result hidden" id="fillResult"></div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
